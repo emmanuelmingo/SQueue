@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SQueue</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="{% static 'icons/letter-s.png' %}" rel="icon" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+    {% endfor %}
+    <header class="header">
+        <div class="head">
+            <div class="data">
+                <div class="nav_title">
+                <h3>SQueue</h3>
+                </div>
+                <div class="nav_toogle" id="nav_toogle">
+                    <i class="ri-menu-line nav_toogle_menu"></i>
+                    <i class="ri-close-line nav_toogle_close"></i>
+                </div>
+            </div>
+            <nav class="nav" id="nav_menu">
+                <ul>
+                    <li>Home</li>
+                    <li class="dropdown">
+                        <div class="dropdown-item">
+                            Solutions<i class="ri-arrow-up-s-line dropdown__arrow"></i>
+                        </div>
+                        <div class="dropdown-container">
+                            <div class="dropdown-content">
+                                <div class="dropdown-group">
+                                    <div class="dropdown__icon">
+                                        <i class="ri-bill-line"></i>
+                                    </div>
+                                    <a href="{% url 'register' %}">Pay Bills</a>
+                                </div>
+                                <div class="dropdown-group">
+                                    <div class="dropdown__icon">
+                                        <i class="ri-calendar-check-fill"></i>
+                                    </div>
+                                    <a href="{% url 'track' %}">Track Queue</a>
+                                </div>
+                            </div>
+                        </div> 
+                    </li>
+                    <li>About</li>
+                </ul>
+            </nav>
+        </div>
+        <button class="btn">Book Demo</button> 
+    </header>
+        <main>
+            <section class="hero">
+                <div class="hero-txt">
+                    <h2>Digital Queues </h2>
+                    <h2>Real efficiency </h2>
+                    <p>Simplify customer flow and payments with a seamless digital queue system for busy offices and service centers.</p>
+                    <button class="btn" onclick="location.href='#insights'"> Discover More</button>
+                </div>
+                <div class="hero-img">
+                    <img src="{% static 'img/illustration1.png' %}" alt="Hero Image"> 
+                </div>
+            </section>
+            <section class="about">
+                <div class="box-container">
+                    <div class="boxes">
+                        <div class="box">
+                            <img src="{% static 'icons/chat.png' %}" alt="chat icon"> 
+                            <h2>Simplify customer visits</h2>
+                            <p>Organize queues digitally to reduce wait times and improve service for every visitor.</p>
+                        </div>
+                        <div class="box">
+                            <img src="{% static 'icons/icons8-synchronisieren-50.png' %}" alt="reuse icon"> 
+                            <h2>Instant queue visibility</h2>
+                            <p>See real-time queue status and keep everyone updated across all devices.</p>
+                        </div>
+                        <div class="box">
+                            <img src="{% static 'icons/user.png' %}" alt="person icon"> 
+                            <h2>Queue at your convenience</h2>
+                            <p>Let customers schedule the time in person sevice, at the availble times given</p>
+                        </div>
+                        <div class="box">
+                            <img src="{% static 'icons/data-analytics.png' %}" alt="data-analytics icon">
+                            <h2>Optimize with analytics</h2>
+                            <p>Use data insights to adjust staffing and improve daily operations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="insights" id="insights">
+                <h3>Insights & Resources</h3>
+                <h2>Smarter Queues, better business</h2>
+                <p>Stay updated on digital queue solutions for payment based business</p>
+                <div class="insight-container">
+                    <div class="insight">
+                        <div>
+                            <img src="{% static 'img/Screenshot 2025-07-27 135201.png' %}" alt="Insight Image"> 
+                        </div>
+                        <div >
+                            <h5>Efficiency</h5>
+                            <h4>Managing walk-in traffic</h4>
+                            <p>Digital queue help control walk-in flow and reduce crowding.</p>
+                        </div>
+                    </div>
+                    <div class="insight">
+                        <div>
+                            <img src="{% static 'img/Screenshot 2025-07-27 174913.png' %}" alt="Insight Image"> 
+                        </div>
+                        <div>
+                            <h5>Booking</h5>
+                            <h4>Flexible Booking options</h4>
+                            <p>Let customers schedule and see real-time availability for payments.</p>
+                        </div>
+                    </div>
+                    <div class="insight">
+                        <div>
+                            <img src="{% static 'img/Screenshot 2025-07-27 174630.png' %}" alt="Insight Image"> 
+                        </div>
+                        <div>
+                            <h5>Customer Care</h5>
+                            <h4>Continous improvement with feedback</h4>
+                            <p>Gather and use customer feedback to refine your queue process.</p>
+                        </div>
+                    </div>
+                    <div class="insight">
+                        <div>
+                            <img src="{% static 'img/Screenshot 2025-07-27 174710.png' %}" alt="Insight Image"> 
+                        </div>
+                        <div>
+                            <h5>Integration</h5>
+                            <h4>Sharing data across platforms</h4>
+                            <p>Integrate queue data with CRM and analytics for better business insights.</p>
+                        </div>
+                    </div>
+                    <div class="FAQ-container">
+                        <div class="FAQ-boxes">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="FAQ">
+                <div class="FAQ-txt">
+                    <h5>FAQ</h5>
+                    <h3>Queue questions, answered fast</h3>
+                    <p>Get a quick answer about our digital queue system and how it streamlines your business</p>
+                </div>
+                <div class="FAQ-container">
+                    <div class="FAQ-box">
+                        <h4>How does the queue system work</h4>
+                        <p>Customers check in digitally, receive a queue number, and track their place in the line in real time. This reduces wait times and improves efficiency</p>
+                    </div>
+                    <div class="FAQ-box">
+                        <h4>Is setup easy</h4>
+                        <p>Setup is simple and quick. Our team guides you through each step for a smooth launch</p>
+                    </div>
+                    <div class="FAQ-box">
+                        <h4>Can I customize the system</h4>
+                        <p>Yes, you can tailor the system to match your workflow, branding and customer needs</p>
+                    </div>
+                    <div class="FAQ-box">
+                        <h4>Which devices are compatible?</h4>
+                        <p>The system works on tablets, phone, and computers. No special hardware needed</p>
+                    </div>
+                    <div class="FAQ-box">
+                        <h4>How are customers notified</h4>
+                        <p>Customers get updated by SMS, email or on-screen alerts about their queue status</p>
+                    </div>
+                    <div class="FAQ-box">
+                        <h4>Is Customer Data Protected</h4>
+                        <p>All data is encrypted and managed with industry standard security to ensure privacy</p>
+                    </div>
+                </div>
+            </section>
+            <section class="book">
+                <div class="book-container">
+                    <div class="book-txt">
+                        <h2>Queue Smarter</h2>
+                        <h2> Serve Faster</h2>
+                        <p>Upgrade your business with seamless digital queues for payments</p>
+                        <button class="btn">Book Demo</button>
+                    </div>
+                    <div class="book-img">
+                        <img src="{% static 'img/Illustration 2.png' %}" alt="Image"> 
+                    </div>
+                </div>
+            </section>
+    </main> 
+    <footer class="footer">
+        <div class="footer-txt">
+            <div>
+                <h3>SQueue</h3>
+            </div>
+            <div class="foot">
+                <p>© 2025 SQueue. All rights reserved.</p>
+                <p>Contact us:
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/dropdown.js' %}"></script>
+    <script src="{% static 'js/message.js' %}"></script>
+</body>
+</html>

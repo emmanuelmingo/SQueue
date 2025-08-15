@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="{% static 'icons/letter-s.png' %}" rel="icon" type="image/png">
+</head>
+<body class="track-body">
+    {% for message in messages %}
+        <div class="alert">{{ message }}</div>
+    {% endfor %}
+    
+    <header class="track-header">
+        <div class="search">
+            <form action="{% url 'track' %}" method="post"> 
+                {% csrf_token %}
+                <input type="search" placeholder="Enter your queue ID" class="search-bar" name="queue-id" id="queue-id"/>
+                <input type="submit" value="Search" class="track-btn"/>
+            </form>
+        </div>
+        <div class="track-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'register' %}">Register</a>
+        </div>
+    </header>
+
+    <main>
+         <section class="track-result">
+            {% if group_number %}
+                <p class="result_font">Your Group number is: </p>
+                <p class="group_number">{{ group_number }}</p>
+
+                <p class="result_font">Number of group(s) ahead of you:</p>
+                {% if groups_in_front >= 1 %}
+                    <p class="result_font">{{ groups_in_front }}</p>
+                {% else %}
+                    <p class="result_font">None</p>
+                {% endif %}
+
+                <p class="result_font">Estimated wait time is:</p>
+                {% if estimated_time >= 60 %}
+                    <p class="result_font">{{ estimated_time|divisibleby:60 }} hour(s) </p>
+                {% else %}
+                    <p class="result_font">{{ estimated_time }} minute(s)</p>
+                {% endif %}
+            {% else %}
+                <p class="result_fon">Please enter a valid queue ID to check your status.</p>
+            {% endif %}
+        </section>
+    </main>
+    
+    <script src="{% static 'js/message.js' %}"></script>
+</body>
+</html>
